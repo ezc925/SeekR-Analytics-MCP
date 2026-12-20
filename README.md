@@ -1,15 +1,15 @@
 # SeekR Analytics MCP Server (x402 Telemetry API)
 
-Remote Model Context Protocol (MCP) server and x402 v2 payment-gated API delivering **SeekR Analytics** machine-readable, non-directional regime telemetry across both **financial markets** (Early Morning Operational Radar) and **physical-world risk** (weather boundaries, aviation hub stress, maritime chokepoints, and intermodal rail corridors).
+Remote Model Context Protocol (MCP) server and x402 v2 payment-gated API running on **port `8402`**, delivering **SeekR Analytics** machine-readable, non-directional regime telemetry across both **financial markets** (Early Morning Operational Radar) and **physical-world risk** (weather boundaries, aviation hub stress, maritime chokepoints, and intermodal rail corridors).
 
 Every payload returns compact JSON with a normalized tension score (`0–100`), a 4-state Markov regime classification (`STATE_1_GREEN` → `STATE_4_RED`), upstream source attribution, and a deterministic `SHA-256` receipt fingerprint anchored via hourly Merkle roots on Solana mainnet.
 
 ---
 
 ## Live Base URLs & Core Routes
-* **Health Check:** https://139.144.199.226.sslip.io/health
-* **Equity White Paper & Spec (PDF):** https://139.144.199.226.sslip.io/whitepaper
-* **Physical-World Telemetry Spec (Companion PDF):** *Included in repository (`SeekR_Physical_World_Telemetry_Specification.pdf`)*
+* **Health Check:** `https://139.144.199.226.sslip.io/health` *(local service port `8402`)*
+* **Equity White Paper & Spec (PDF):** `https://139.144.199.226.sslip.io/whitepaper` (`SeekRAnalytics_VerifiedProofOfAlphaTelemetry_MCP_API_Specification.pdf`)
+* **Physical-World Telemetry Spec (Companion PDF):** Included in repository (`SeekRAnalytics_PhysicalWorldTelemetry_MCP_API_Specification.pdf`)
 
 ---
 
@@ -26,7 +26,7 @@ Every payload returns compact JSON with a normalized tension score (`0–100`), 
 | **Tier 2: 2-Domain Pairing** | `GET /api/convergence/weather-rails` | `corridor` *(e.g. `midwest_intermodal`)* | **$0.25** | Every 2–4 hrs | Cross-domain collision score where freeze/flood waves meet northern rail corridors (`delay_elasticity`). |
 | **Tier 3: 3-Domain Flagship** | `GET /api/convergence/full-corridor` | `corridor` *(e.g. `global_default`)* | **$0.50** | Every 4 hrs | Composite supply-chain stress index fusing **Weather × Aviation × Chokepoint/Rail** with dominant driver attribution. |
 
-Full endpoint URLs follow `https://139.144.199.226.sslip.io<endpoint>` (e.g., `https://139.144.199.226.sslip.io/api/convergence/full-corridor?corridor=global_default`).
+Full endpoint URLs follow `https://139.144.199.226.sslip.io<endpoint>` (e.g., `https://139.144.199.226.sslip.io/api/convergence/full-corridor?corridor=global_default`). Direct local verification runs on `http://127.0.0.1:8402<endpoint>`.
 
 ---
 
@@ -52,8 +52,8 @@ Unpaid requests return `HTTP 402 Payment Required` with the exact Solana `pay_to
 ---
 
 ## Documentation
-* **Equity Morning Radar:** Included `SeekR Analytics_ Verified Proof-of-Alpha Telemetry & MCP API Specification.pdf` or inline at `/whitepaper`.
-* **Physical-World Telemetry:** Companion white paper covering weather boundaries, flight hub saturation, maritime chokepoints, and rail corridors (`SeekR Analytics — Physical-World Telemetry Specification`).
+* **Equity Morning Radar:** `SeekRAnalytics_VerifiedProofOfAlphaTelemetry_MCP_API_Specification.pdf` (included in repository and inline at `/whitepaper`).
+* **Physical-World Telemetry:** `SeekRAnalytics_PhysicalWorldTelemetry_MCP_API_Specification.pdf` (included in repository — covering weather boundaries, flight hub saturation, maritime chokepoints, and rail corridors).
 
 ---
 
